@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather App</title>
+<link rel="stylesheet" href="wheather.css">
+</head>
+<body>
+<main class="app">
+    <header>
+        <h1>Weather<span>.</span></h1>
+        <p>Check the weather anywhere</p>
+    </header>
+
+    <form id="searchForm">
+        <input id="cityInput" placeholder="Enter city name..." required>
+        <button>Search</button>
+    </form>
+    <button id="locationBtn" class="location">◎ Use my location</button>
+
+    <p id="message">Search for a city to see its weather.</p>
+
+    <section id="weather" hidden>
+        <div class="current">
+            <div>
+                <h2 id="cityName">City</h2>
+                <p id="date"></p>
+                <div id="description">Weather</div>
+                <strong id="temperature">--°</strong>
+                <p id="feels">Feels like --°</p>
+            </div>
+            <div id="icon">☀️</div>
+        </div>
+
+        <div class="details">
+            <div>💧 Humidity<strong id="humidity">--%</strong></div>
+            <div>💨 Wind<strong id="wind">-- km/h</strong></div>
+            <div>🌡️ Pressure<strong id="pressure">-- hPa</strong></div>
+        </div>
+
+        <h3>5-Day Forecast</h3>
+        <div id="forecast" class="forecast"></div>
+    </section>
+
+    <footer>Weather data by <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></footer>
+</main>
+<script src="wheather.js"></script>
+</body>
+</html>

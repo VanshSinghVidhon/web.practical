@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>task.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <p class="side-note">this thing is a task</p>
+        <button class="add-button" id="addTask">＋ Add task</button>
+        <div class="side-footer">tasks&nbsp;&nbsp; projects</div>
+        <div class="sidebar-tracking">
+            <p class="tracking-label">MY TRACKING</p>
+            <div class="track-stat"><span>All tasks</span><strong id="totalCount">0</strong></div>
+            <div class="track-stat"><span>In progress</span><strong id="runningCount">0</strong></div>
+            <div class="track-stat"><span>Completed</span><strong id="completedCount">0</strong></div>
+            <div class="track-stat"><span>Overdue</span><strong id="overdueCount">0</strong></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <div>
+                <h1>task<span>.</span></h1>
+                <p class="subheading">Your tasks, organised by time.</p>
+            </div>
+            <div class="clock" id="liveClock"></div>
+        </header>
+
+        <section class="board">
+            <section class="column not-started" data-status="not-started">
+                <div class="column-title"><h2>Not Started</h2><span class="count">0</span></div>
+                <div class="tasks" id="not-started"></div>
+            </section>
+            <section class="column completed" data-status="completed">
+                <div class="column-title"><h2>Completed</h2><span class="count">0</span></div>
+                <div class="tasks" id="completed"></div>
+            </section>
+            <section class="column running" data-status="running">
+                <div class="column-title"><h2>Running</h2><span class="count">0</span></div>
+                <div class="tasks" id="running"></div>
+            </section>
+            <section class="column cancelled" data-status="cancelled">
+                <div class="column-title"><h2>Cancelled</h2><span class="count">0</span></div>
+                <div class="tasks" id="cancelled"></div>
+            </section>
+        </section>
+        <p class="board-note">Tasks automatically move to Running when their scheduled start time arrives.</p>
+    </main>
+</div>
+
+<dialog id="taskDialog">
+    <form id="taskForm">
+        <div class="modal-heading">
+            <div>
+                <p class="modal-kicker">TASK DETAILS</p>
+                <h2 id="modalTitle">Add a new task</h2>
+            </div>
+            <button type="button" class="close-button" id="closeDialog">×</button>
+        </div>
+
+        <label for="taskName">Task name *</label>
+        <input type="text" id="taskName" placeholder="e.g. Complete DBMS assignment" maxlength="80" required>
+
+        <label for="taskDescription">Description</label>
+        <textarea id="taskDescription" rows="2" placeholder="What do you need to do?"></textarea>
+
+        <div class="date-grid">
+            <div>
+                <label for="startTime">Start date & time *</label>
+                <input type="datetime-local" id="startTime" required>
+            </div>
+            <div>
+                <label for="deadline">Deadline *</label>
+                <input type="datetime-local" id="deadline" required>
+            </div>
+        </div>
+
+        <p class="form-hint">Status changes automatically according to the scheduled start time. Mark the task Completed when you finish it.</p>
+
+        <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancelDialog">Cancel</button>
+            <button type="submit" class="primary-button" id="saveTask">Save task</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

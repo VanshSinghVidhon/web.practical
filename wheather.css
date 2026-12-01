@@ -1,0 +1,41 @@
+
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#74b9ff,#a29bfe);color:#25283b}
+.app{width:min(100%,520px);padding:28px;background:#ffffffed;border-radius:20px;box-shadow:0 15px 45px #26345a30}
+header{text-align:center;margin-bottom:24px}
+h1{margin:0;font-size:30px}
+h1 span{color:#6c63ff}
+header p,#date,#message{color:#777;text-align:center}
+form{display:flex;gap:8px}
+input{min-width:0;flex:1;padding:13px;border:1px solid #ddd;border-radius:9px;outline:none}
+input:focus{border-color:#6c63ff}
+button{border:0;border-radius:9px;padding:12px 16px;background:#6c63ff;color:white;cursor:pointer}
+button:hover{background:#554bd8}
+.location{display:block;margin:12px auto;background:#eae8ff;color:#554bd8}
+#message{font-size:14px;margin:20px 0}
+.current{display:flex;justify-content:space-between;align-items:center;padding:22px;background:linear-gradient(135deg,#dceeff,#e9e5ff);border-radius:15px}
+.current h2{margin:0 0 5px}
+#date{margin:5px 0;text-align:left;font-size:13px}
+#description{margin-top:15px;color:#555}
+#temperature{display:block;font-size:48px;margin-top:8px}
+#feels{margin:4px 0;color:#666;font-size:13px}
+#icon{font-size:65px}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.details div{text-align:center;padding:14px 5px;background:#f4f3fb;border-radius:10px;font-size:13px}
+.details strong{display:block;margin-top:8px;font-size:15px}
+h3{margin:24px 0 12px}
+.forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.day{padding:12px 4px;text-align:center;background:#f4f3fb;border-radius:10px;font-size:12px}
+.day span{display:block;margin:9px 0;font-size:23px}
+.day strong{display:block}
+footer{text-align:center;margin-top:25px;color:#888;font-size:12px}
+footer a{color:#6c63ff}
+[hidden]{display:none!important}
+@media(max-width:400px){
+.app{padding:18px}
+.details{gap:5px}
+.details div{font-size:11px;padding:12px 3px}
+.forecast{gap:4px}
+.day{font-size:10px;padding:10px 2px}
+#icon{font-size:48px}
+}
